@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Zentero!",
+  "version": "6.1.0",
+  "description": "Zentero! by torressalinas — 10 visual themes, 25 generative sounds with a 3-layer mixer, and focus tools for Zotero (Pomodoro, Superfocus and nuclear mode, guided breathing, quotes, statistics). Spanish and English.",
+  "author": "torressalinas",
+  "homepage_url": "https://github.com/torressalinas/zentero",
+  "icons": {
+    "48": "content/icon.svg",
+    "96": "content/icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "zentero@torressalinas",
+      "update_url": "https://raw.githubusercontent.com/torressalinas/zentero/main/updates.json",
+      "strict_min_version": "6.999",
+      "strict_max_version": "11.*"
+    }
+  }
+}

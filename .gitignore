@@ -1,0 +1,14 @@
+# Paquetes generados (se adjuntan a cada versión publicada en GitHub)
+dist/
+*.xpi
+
+# Muestras de sonido generadas con tools/render-samples.js (se adjuntan como .zip)
+samples/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*~
+.vscode/
+.idea/
+node_modules/

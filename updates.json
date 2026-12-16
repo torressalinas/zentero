@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "zentero@torressalinas": {
+      "updates": [
+        {
+          "version": "6.1.0",
+          "update_link": "https://github.com/torressalinas/zentero/releases/download/v6.1.0/zentero-6.1.0.xpi",
+          "update_hash": "sha256:242f620e5bc7f12e370287fd1f1045f05f7d4a1e1fd22cad1ec1728c94cc33f2",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "6.999",
+              "strict_max_version": "11.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

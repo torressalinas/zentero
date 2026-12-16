@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Zentero! in your work, please cite it using these metadata."
+title: "Zentero!: visual themes, generative sound and focus tools for Zotero"
+type: software
+authors:
+  - alias: torressalinas
+version: 6.1.0
+date-released: "2026-12-17"
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/torressalinas/zentero"
+url: "https://github.com/torressalinas/zentero"
+abstract: >-
+  Zentero! is a plugin for the Zotero reference manager (versions 7 to 11). It adds ten
+  visual themes, twenty-five sounds generated in real time with a three-layer mixer, and
+  focus tools for academic reading and writing: a Pomodoro timer, Superfocus and nuclear
+  mode, guided breathing, public-domain quotes in our own translations, eye-rest reminders,
+  a night filter and local statistics. The interface is in English and Spanish.
+keywords:
+  - Zotero
+  - Zotero plugin
+  - reference management
+  - academic writing
+  - focus
+  - Pomodoro technique
+  - generative music
+  - user interface themes

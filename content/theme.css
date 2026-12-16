@@ -1,0 +1,573 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later · Copyright (C) 2026 torressalinas */
+/* =====================================================================
+   Zentero! — 10 temas visuales para Zotero 7+ (AGPL-3.0-or-later)
+   Todo cuelga de :root[nn-variant="…"]; los efectos, de [nn-effects].
+   ===================================================================== */
+
+@namespace html url("http://www.w3.org/1999/xhtml");
+
+@font-face { font-family: "NN Orbitron"; src: url("fonts/Orbitron-Variable.ttf") format("truetype"); font-weight: 400 900; }
+@font-face { font-family: "NN Mono"; src: url("fonts/ShareTechMono-Regular.ttf") format("truetype"); }
+@font-face { font-family: "NN Cinzel"; src: url("fonts/Cinzel.woff2") format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "NN Jost"; src: url("fonts/Jost.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "NN Garamond"; src: url("fonts/EBGaramond.woff2") format("woff2"); font-weight: 400 700; }
+
+/* ---------- Valores comunes (cada tema los sobrescribe) ---------- */
+:root[nn-variant] {
+  --nn-cut: none;
+  --nn-radius: 4px;
+  --nn-case: uppercase;
+  --nn-track: 0.08em;
+  --nn-hover: rgba(255, 255, 255, 0.04);
+  --nn-on-a1: var(--nn-bg);
+  --nn-glow: 0 0 0 transparent;      /* «none» invalidaría las listas de sombras */
+  --nn-text-glow: 0 0 0 transparent;
+  --nn-rule: 1px;
+  --nn-font-sans: "Segoe UI", "Helvetica Neue", "Inter", system-ui, sans-serif;
+}
+
+/* 1 · Neón noir */
+:root[nn-variant="neon"] {
+  color-scheme: dark;
+  --nn-bg: #06060c; --nn-bg-2: #0d0d18; --nn-panel: #121222; --nn-line: #2a2a44;
+  --nn-fg: #e8f6ff; --nn-fg-dim: #8b97b0;
+  --nn-a1: #fcee0a; --nn-a2: #00f0ff; --nn-a3: #ff003c;
+  --nn-sel: rgba(0, 240, 255, 0.16); --nn-sel-strong: rgba(252, 238, 10, 0.22);
+  --nn-glow: 0 0 4px rgba(0, 240, 255, 0.85), 0 0 12px rgba(0, 240, 255, 0.35);
+  --nn-text-glow: 0 0 6px rgba(0, 240, 255, 0.6);
+  --nn-font-ui: "NN Mono", ui-monospace, monospace; --nn-font-display: "NN Orbitron", sans-serif;
+  --nn-cut: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  --nn-radius: 0;
+}
+
+/* 2 · Lluvia de neón */
+:root[nn-variant="amber"] {
+  color-scheme: dark;
+  --nn-bg: #0b0907; --nn-bg-2: #15100b; --nn-panel: #1c150f; --nn-line: #3a2a1c;
+  --nn-fg: #f3e4cf; --nn-fg-dim: #a48c72;
+  --nn-a1: #ff9e3d; --nn-a2: #2ad4c4; --nn-a3: #e8466b;
+  --nn-sel: rgba(42, 212, 196, 0.14); --nn-sel-strong: rgba(255, 158, 61, 0.24);
+  --nn-glow: 0 0 4px rgba(255, 158, 61, 0.85), 0 0 14px rgba(255, 120, 30, 0.35);
+  --nn-text-glow: 0 0 6px rgba(255, 158, 61, 0.5);
+  --nn-font-ui: "NN Mono", ui-monospace, monospace; --nn-font-display: "NN Orbitron", sans-serif;
+  --nn-cut: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  --nn-radius: 0;
+}
+
+/* 3 · Fundación */
+:root[nn-variant="foundation"] {
+  color-scheme: dark;
+  --nn-bg: #05070e; --nn-bg-2: #0a0f1c; --nn-panel: #101828; --nn-line: #263049;
+  --nn-fg: #ece4d0; --nn-fg-dim: #8f96aa;
+  --nn-a1: #d6a84a; --nn-a2: #7cc4ff; --nn-a3: #f0dca0;
+  --nn-sel: rgba(124, 196, 255, 0.12); --nn-sel-strong: rgba(214, 168, 74, 0.2);
+  --nn-glow: 0 0 6px rgba(124, 196, 255, 0.6), 0 0 18px rgba(124, 196, 255, 0.25);
+  --nn-text-glow: 0 0 8px rgba(214, 168, 74, 0.45);
+  --nn-font-ui: var(--nn-font-sans); --nn-font-display: "NN Cinzel", Georgia, serif;
+  --nn-radius: 2px; --nn-track: 0.14em;
+}
+
+/* 4 · Alta concentración: bajo contraste cálido, sin brillos, sin distracciones */
+:root[nn-variant="focus"] {
+  color-scheme: dark;
+  --nn-bg: #15161a; --nn-bg-2: #1a1c21; --nn-panel: #202228; --nn-line: #2c2f36;
+  --nn-fg: #d9d6cf; --nn-fg-dim: #85827b;
+  --nn-a1: #d9a95b; --nn-a2: #9db4c0; --nn-a3: #6f8f7a;
+  --nn-sel: rgba(157, 180, 192, 0.1); --nn-sel-strong: rgba(217, 169, 91, 0.14);
+  --nn-font-ui: var(--nn-font-sans); --nn-font-display: var(--nn-font-sans);
+  --nn-case: none; --nn-track: 0.01em;
+}
+
+/* 5 · Montaña helada (claro): blanco glaciar, azul hielo y pizarra */
+:root[nn-variant="glacier"] {
+  color-scheme: light;
+  --nn-bg: #f3f8fc; --nn-bg-2: #e6eff7; --nn-panel: #f9fcfe; --nn-line: #cddcea;
+  --nn-fg: #1d2b3a; --nn-fg-dim: #6a7f94;
+  --nn-a1: #22648f; --nn-a2: #3497d3; --nn-a3: #8cc0de;
+  --nn-sel: rgba(52, 151, 211, 0.13); --nn-sel-strong: rgba(34, 100, 143, 0.1);
+  --nn-hover: rgba(29, 43, 58, 0.04); --nn-on-a1: #ffffff;
+  --nn-glow: 0 0 8px rgba(52, 151, 211, 0.35);
+  --nn-font-ui: var(--nn-font-sans); --nn-font-display: "NN Jost", var(--nn-font-sans);
+  --nn-track: 0.18em;
+}
+
+/* 6 · Minimalista (claro) */
+:root[nn-variant="minimal"] {
+  color-scheme: light;
+  --nn-bg: #ffffff; --nn-bg-2: #f7f7f5; --nn-panel: #ffffff; --nn-line: #e6e6e3;
+  --nn-fg: #1c1c1c; --nn-fg-dim: #8a8a86;
+  --nn-a1: #1c1c1c; --nn-a2: #3a6df0; --nn-a3: #d2d2ce;
+  --nn-sel: rgba(58, 109, 240, 0.08); --nn-sel-strong: rgba(28, 28, 28, 0.06);
+  --nn-hover: rgba(0, 0, 0, 0.035); --nn-on-a1: #ffffff;
+  --nn-font-ui: var(--nn-font-sans); --nn-font-display: var(--nn-font-sans);
+  --nn-case: none; --nn-track: 0; --nn-radius: 6px;
+}
+
+/* 7 · Bauhaus (claro): primarios, geometría y filetes gruesos */
+:root[nn-variant="bauhaus"] {
+  color-scheme: light;
+  --nn-bg: #f3ecdc; --nn-bg-2: #ebe2cc; --nn-panel: #f8f3e7; --nn-line: #1a1a1a;
+  --nn-fg: #1a1a1a; --nn-fg-dim: #5c564b;
+  --nn-a1: #d62828; --nn-a2: #1d4e9e; --nn-a3: #f2b705;
+  --nn-sel: rgba(242, 183, 5, 0.22); --nn-sel-strong: rgba(214, 40, 40, 0.12);
+  --nn-hover: rgba(29, 78, 158, 0.06); --nn-on-a1: #ffffff;
+  --nn-font-ui: "NN Jost", var(--nn-font-sans); --nn-font-display: "NN Jost", var(--nn-font-sans);
+  --nn-radius: 0; --nn-track: 0.12em; --nn-rule: 3px;
+}
+
+/* 8 · Mindfulness (claro): salvia, lavanda y arena; formas suaves */
+:root[nn-variant="mindful"] {
+  color-scheme: light;
+  --nn-bg: #f4f1ea; --nn-bg-2: #ece8de; --nn-panel: #f8f6f1; --nn-line: #ddd6c8;
+  --nn-fg: #3d3a35; --nn-fg-dim: #8c857a;
+  --nn-a1: #6f9373; --nn-a2: #8e83b8; --nn-a3: #d9a679;
+  --nn-sel: rgba(111, 147, 115, 0.14); --nn-sel-strong: rgba(142, 131, 184, 0.12);
+  --nn-hover: rgba(111, 147, 115, 0.07); --nn-on-a1: #ffffff;
+  --nn-font-ui: var(--nn-font-sans); --nn-font-display: "NN Jost", var(--nn-font-sans);
+  --nn-case: none; --nn-track: 0.04em; --nn-radius: 10px;
+}
+
+/* 9 · Biblioteca (claro): papel sepia, tinta, burdeos y latón */
+:root[nn-variant="library"] {
+  color-scheme: light;
+  --nn-bg: #f1e7d3; --nn-bg-2: #e8dcc2; --nn-panel: #f6eedd; --nn-line: #d4c3a0;
+  --nn-fg: #3b2f22; --nn-fg-dim: #806c52;
+  --nn-a1: #7b2d26; --nn-a2: #2f5d50; --nn-a3: #b08d57;
+  --nn-sel: rgba(176, 141, 87, 0.2); --nn-sel-strong: rgba(123, 45, 38, 0.1);
+  --nn-hover: rgba(59, 47, 34, 0.05); --nn-on-a1: #f6eedd;
+  --nn-font-ui: "NN Garamond", Georgia, serif; --nn-font-display: "NN Garamond", Georgia, serif;
+  --nn-track: 0.12em; --nn-radius: 2px;
+  font-size-adjust: 0.5; /* iguala el tamaño aparente de la Garamond con las sans */
+}
+
+/* 10 · Océano */
+:root[nn-variant="ocean"] {
+  color-scheme: dark;
+  --nn-bg: #031521; --nn-bg-2: #062030; --nn-panel: #0a2a3d; --nn-line: #12405a;
+  --nn-fg: #d8f1f5; --nn-fg-dim: #7fa6b5;
+  --nn-a1: #4fd1c5; --nn-a2: #63b3ed; --nn-a3: #ff8a65;
+  --nn-sel: rgba(99, 179, 237, 0.14); --nn-sel-strong: rgba(79, 209, 197, 0.16);
+  --nn-glow: 0 0 6px rgba(79, 209, 197, 0.6), 0 0 16px rgba(99, 179, 237, 0.25);
+  --nn-text-glow: 0 0 8px rgba(79, 209, 197, 0.4);
+  --nn-font-ui: var(--nn-font-sans); --nn-font-display: "NN Jost", var(--nn-font-sans);
+  --nn-track: 0.14em;
+}
+
+/* ---------- Variables de diseño de Zotero 7 ---------- */
+:root[nn-variant] {
+  --material-background: var(--nn-bg) !important;
+  --material-sidepane: var(--nn-bg-2) !important;
+  --material-toolbar: var(--nn-bg-2) !important;
+  --material-tabbar: var(--nn-bg) !important;
+  --material-button: var(--nn-panel) !important;
+  --material-control: var(--nn-panel) !important;
+  --material-menu: var(--nn-panel) !important;
+  --material-stripe: color-mix(in srgb, var(--nn-fg) 3%, transparent) !important;
+  /* En Zotero los «material-border*» y «material-panedivider» son abreviaturas completas de borde */
+  --material-panedivider: 1px solid var(--nn-line) !important;
+  --material-border: 1px solid var(--nn-line) !important;
+  --material-border50: 1px solid color-mix(in srgb, var(--nn-line) 55%, transparent) !important;
+  --material-border-transparent: 1px solid transparent !important;
+  --material-border-quarternary: 1px solid var(--fill-quarternary) !important;
+  --material-border-quinary: 1px solid var(--fill-quinary) !important;
+  --material-mix-quinary: color-mix(in srgb, var(--nn-fg) 5%, var(--nn-bg)) !important;
+  --material-mix-quarternary: color-mix(in srgb, var(--nn-fg) 10%, var(--nn-bg)) !important;
+
+  --fill-primary: var(--nn-fg) !important;
+  --fill-secondary: var(--nn-fg-dim) !important;
+  --fill-tertiary: color-mix(in srgb, var(--nn-fg-dim) 60%, transparent) !important;
+  --fill-quarternary: color-mix(in srgb, var(--nn-fg-dim) 25%, transparent) !important;
+  --fill-quinary: color-mix(in srgb, var(--nn-fg-dim) 12%, transparent) !important;
+  --fill-senary: color-mix(in srgb, var(--nn-fg-dim) 6%, transparent) !important;
+
+  /* Familia --color-* (Zotero 7–11): de ella derivan las --material-* y varios componentes */
+  --color-background: var(--nn-bg) !important;
+  --color-background30: color-mix(in srgb, var(--nn-bg) 30%, transparent) !important;
+  --color-background50: color-mix(in srgb, var(--nn-bg) 50%, transparent) !important;
+  --color-background70: color-mix(in srgb, var(--nn-bg) 70%, transparent) !important;
+  --material-background50: color-mix(in srgb, var(--nn-bg) 50%, transparent) !important;
+  --material-background70: color-mix(in srgb, var(--nn-bg) 70%, transparent) !important;
+  --color-border: var(--nn-line) !important;
+  --color-border50: color-mix(in srgb, var(--nn-line) 55%, transparent) !important;
+  --color-button: var(--nn-panel) !important;
+  --color-control: var(--nn-panel) !important;
+  --color-menu: var(--nn-panel) !important;
+  --color-panedivider: var(--nn-line) !important;
+  --color-sidepane: var(--nn-bg-2) !important;
+  --color-tabbar: var(--nn-bg) !important;
+  --color-toolbar: var(--nn-bg-2) !important;
+  --color-stripe: color-mix(in srgb, var(--nn-fg) 3%, transparent) !important;
+  --color-scrollbar: color-mix(in srgb, var(--nn-a1) 55%, var(--nn-bg-2)) !important;
+  --color-scrollbar-hover: var(--nn-a1) !important;
+  --color-scrollbar-background: transparent !important;
+  --color-quarternary-on-sidepane: color-mix(in srgb, var(--nn-fg) 10%, var(--nn-bg-2)) !important;
+  --color-quinary-on-sidepane: color-mix(in srgb, var(--nn-fg) 5%, var(--nn-bg-2)) !important;
+  --color-quarternary-on-background: color-mix(in srgb, var(--nn-fg) 10%, var(--nn-bg)) !important;
+  --color-quinary-on-background: color-mix(in srgb, var(--nn-fg) 5%, var(--nn-bg)) !important;
+  --color-stripe-on-background: color-mix(in srgb, var(--nn-fg) 3%, var(--nn-bg)) !important;
+  --color-menu-opaque: var(--nn-panel) !important;
+  --accent-azure: var(--nn-a2) !important;
+
+  --color-accent: var(--nn-a2) !important;
+  --accent-blue: var(--nn-a2) !important;
+  --accent-blue50: color-mix(in srgb, var(--nn-a2) 50%, transparent) !important;
+  --accent-blue30: color-mix(in srgb, var(--nn-a2) 30%, transparent) !important;
+  --accent-blue10: color-mix(in srgb, var(--nn-a2) 10%, transparent) !important;
+  --accent-yellow: var(--nn-a3) !important;
+  --color-focus-border: var(--nn-a1) !important;
+
+  background-color: var(--nn-bg) !important;
+  color: var(--nn-fg) !important;
+  font-family: var(--nn-font-ui) !important;
+  scrollbar-color: color-mix(in srgb, var(--nn-a1) 70%, transparent) var(--nn-bg-2);
+}
+:root[nn-variant] ::selection { background: var(--nn-a1); color: var(--nn-on-a1); }
+
+/* ---------- Barras y pestañas ---------- */
+:root[nn-variant] #zotero-toolbar,
+:root[nn-variant] .zotero-toolbar,
+:root[nn-variant] #zotero-title-bar,
+:root[nn-variant] #tab-bar-container {
+  background: linear-gradient(180deg, var(--nn-bg-2), var(--nn-bg)) !important;
+  border-bottom: 1px solid var(--nn-line) !important;
+}
+:root[nn-variant] #tab-bar-container { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--nn-a3) 70%, transparent); }
+:root[nn-variant="bauhaus"] #tab-bar-container { box-shadow: inset 0 -3px 0 var(--nn-line); }
+:root[nn-variant="minimal"] #tab-bar-container,
+:root[nn-variant="focus"] #tab-bar-container { box-shadow: none; }
+
+:root[nn-variant] .tab { border-radius: var(--nn-radius) var(--nn-radius) 0 0 !important; }
+:root[nn-variant] .tab.selected {
+  background: var(--nn-panel) !important;
+  box-shadow: inset 0 2px 0 var(--nn-a1) !important;
+}
+:root[nn-variant="bauhaus"] .tab.selected { box-shadow: inset 0 5px 0 var(--nn-a1) !important; }
+:root[nn-variant] .tab.selected .tab-name { color: var(--nn-a1) !important; }
+
+/* ---------- Botones ---------- */
+:root[nn-variant] toolbarbutton {
+  border-radius: var(--nn-radius) !important;
+  clip-path: var(--nn-cut);
+  transition: background-color 120ms, box-shadow 120ms;
+}
+:root[nn-variant] toolbarbutton:hover {
+  background-color: var(--nn-sel) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nn-a2) 70%, transparent), var(--nn-glow);
+}
+:root[nn-variant="minimal"] toolbarbutton:hover,
+:root[nn-variant="focus"] toolbarbutton:hover { box-shadow: none; background-color: var(--nn-hover) !important; }
+:root[nn-variant="bauhaus"] toolbarbutton:hover { box-shadow: inset 0 -3px 0 var(--nn-a2); }
+:root[nn-variant="neon"][nn-effects] toolbarbutton:hover,
+:root[nn-variant="amber"][nn-effects] toolbarbutton:hover { animation: nn-glitch-btn 260ms steps(2, end) 1; }
+:root[nn-variant] toolbarbutton:active,
+:root[nn-variant] toolbarbutton[open="true"] {
+  background-color: var(--nn-sel-strong) !important;
+  box-shadow: inset 0 0 0 1px var(--nn-a1);
+}
+
+/* Los controles propios de Zentero! (clases nn-…) se estilan en focus.css */
+:root[nn-variant] button:not([class*="nn-"]),
+:root[nn-variant] html|button:not([class*="nn-"]) {
+  border-radius: var(--nn-radius) !important;
+  border: max(1px, calc(var(--nn-rule) - 1px)) solid var(--nn-a2) !important;
+  background: var(--nn-panel) !important;
+  color: var(--nn-fg) !important;
+  text-transform: var(--nn-case);
+  letter-spacing: 0.04em;
+}
+:root[nn-variant] button:not([class*="nn-"]):hover,
+:root[nn-variant] html|button:not([class*="nn-"]):hover {
+  background: var(--nn-a1) !important;
+  color: var(--nn-on-a1) !important;
+  border-color: var(--nn-a1) !important;
+}
+
+/* ---------- Búsqueda y campos ---------- */
+:root[nn-variant] #zotero-tb-search,
+:root[nn-variant] search-textbox,
+:root[nn-variant] html|input:not([class*="nn-"]),
+:root[nn-variant] html|textarea {
+  border-radius: var(--nn-radius) !important;
+  background: var(--nn-bg) !important;
+  color: var(--nn-fg) !important;
+  border-color: var(--nn-line) !important;
+  caret-color: var(--nn-a1);
+}
+:root[nn-variant="neon"] html|input:not([class*="nn-"]), :root[nn-variant="amber"] html|input:not([class*="nn-"]) { color: var(--nn-a2) !important; }
+:root[nn-variant] #zotero-tb-search:focus-within,
+:root[nn-variant] html|input:not([class*="nn-"]):focus {
+  outline: 1px solid var(--nn-a2) !important;
+  box-shadow: var(--nn-glow) !important;
+}
+
+/* ---------- Colecciones y lista ---------- */
+:root[nn-variant] #zotero-collections-pane,
+:root[nn-variant] #zotero-collections-tree { background: var(--nn-bg-2) !important; }
+
+:root[nn-variant] .virtualized-table { font-family: var(--nn-font-ui); }
+:root[nn-variant] .virtualized-table-header {
+  background: var(--nn-bg) !important;
+  border-bottom: var(--nn-rule) solid color-mix(in srgb, var(--nn-a3) 80%, transparent) !important;
+}
+:root[nn-variant="bauhaus"] .virtualized-table-header { border-bottom-color: var(--nn-line) !important; }
+:root[nn-variant="minimal"] .virtualized-table-header,
+:root[nn-variant="focus"] .virtualized-table-header { border-bottom-color: var(--nn-line) !important; }
+:root[nn-variant] .virtualized-table-header .cell {
+  color: var(--nn-a1) !important;
+  text-transform: var(--nn-case);
+  letter-spacing: var(--nn-track);
+  font-family: var(--nn-font-display);
+  font-size: 0.85em;
+}
+:root[nn-variant="minimal"] .virtualized-table-header .cell,
+:root[nn-variant="focus"] .virtualized-table-header .cell { color: var(--nn-fg-dim) !important; font-weight: 600; }
+:root[nn-variant="bauhaus"] .virtualized-table-header .cell { color: var(--nn-fg) !important; font-weight: 700; }
+
+:root[nn-variant] .virtualized-table .row:hover:not(.selected) { background: var(--nn-hover) !important; }
+:root[nn-variant] .virtualized-table .row.selected {
+  background: linear-gradient(90deg, var(--nn-sel-strong), var(--nn-sel) 60%, transparent) !important;
+  color: var(--nn-fg) !important;
+  box-shadow: inset 3px 0 0 var(--nn-a1);
+}
+:root[nn-variant="bauhaus"] .virtualized-table .row.selected {
+  background: var(--nn-sel) !important;
+  box-shadow: inset 6px 0 0 var(--nn-a1);
+}
+:root[nn-variant="minimal"] .virtualized-table .row.selected { background: var(--nn-sel) !important; box-shadow: inset 2px 0 0 var(--nn-a2); }
+:root[nn-variant] .virtualized-table:focus-within .row.selected {
+  box-shadow: inset 3px 0 0 var(--nn-a1), inset 0 -1px 0 color-mix(in srgb, var(--nn-a2) 60%, transparent);
+}
+:root[nn-variant] .virtualized-table .row.selected .cell {
+  color: var(--nn-fg) !important;
+  text-shadow: var(--nn-text-glow);
+}
+
+/* ---------- Divisores ---------- */
+:root[nn-variant] splitter {
+  background: var(--nn-line) !important;
+  border: none !important;
+  min-width: 1px;
+  min-height: 1px;
+}
+:root[nn-variant="bauhaus"] splitter { min-width: 3px; min-height: 3px; }
+:root[nn-variant] splitter:hover { background: var(--nn-a2) !important; box-shadow: var(--nn-glow); }
+
+/* ---------- Panel del elemento ---------- */
+:root[nn-variant] #zotero-item-pane,
+:root[nn-variant] #zotero-item-pane-content,
+:root[nn-variant] item-details,
+:root[nn-variant] #zotero-context-pane { background: var(--nn-bg-2) !important; }
+
+:root[nn-variant] collapsible-section > .head {
+  border-left: 3px solid var(--nn-a3);
+  background: linear-gradient(90deg, var(--nn-panel), transparent) !important;
+}
+:root[nn-variant="foundation"] collapsible-section > .head,
+:root[nn-variant="glacier"] collapsible-section > .head,
+:root[nn-variant="library"] collapsible-section > .head,
+:root[nn-variant="ocean"] collapsible-section > .head {
+  border-left: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--nn-a1) 35%, transparent);
+  background: linear-gradient(90deg, transparent, var(--nn-panel) 50%, transparent) !important;
+}
+:root[nn-variant="minimal"] collapsible-section > .head,
+:root[nn-variant="focus"] collapsible-section > .head,
+:root[nn-variant="mindful"] collapsible-section > .head {
+  border-left: none;
+  background: transparent !important;
+}
+:root[nn-variant="bauhaus"] collapsible-section > .head {
+  border-left: 8px solid var(--nn-a2);
+  border-bottom: 3px solid var(--nn-line);
+  background: var(--nn-panel) !important;
+}
+:root[nn-variant] collapsible-section > .head .title {
+  color: var(--nn-a1) !important;
+  text-transform: var(--nn-case);
+  letter-spacing: var(--nn-track);
+  font-family: var(--nn-font-display);
+  font-size: 0.85em;
+}
+:root[nn-variant="minimal"] collapsible-section > .head .title,
+:root[nn-variant="focus"] collapsible-section > .head .title { color: var(--nn-fg) !important; font-weight: 600; }
+:root[nn-variant="bauhaus"] collapsible-section > .head .title { color: var(--nn-fg) !important; font-weight: 700; }
+
+:root[nn-variant] #zotero-item-pane-header { border-bottom: 1px solid color-mix(in srgb, var(--nn-a2) 60%, transparent); }
+:root[nn-variant] #zotero-item-pane-header .title {
+  font-family: var(--nn-font-display);
+  color: var(--nn-a2);
+  text-shadow: var(--nn-text-glow);
+}
+:root[nn-variant="foundation"] #zotero-item-pane-header .title,
+:root[nn-variant="library"] #zotero-item-pane-header .title { color: var(--nn-a1); }
+:root[nn-variant="minimal"] #zotero-item-pane-header .title,
+:root[nn-variant="focus"] #zotero-item-pane-header .title,
+:root[nn-variant="bauhaus"] #zotero-item-pane-header .title { color: var(--nn-fg); }
+:root[nn-variant="bauhaus"] #zotero-item-pane-header { border-bottom: 3px solid var(--nn-line); }
+
+:root[nn-variant] .meta-label,
+:root[nn-variant] .key {
+  color: var(--nn-fg-dim) !important;
+  text-transform: var(--nn-case);
+  font-size: 0.85em;
+}
+
+/* ---------- Menús ---------- */
+:root[nn-variant] menupopup {
+  --panel-background: var(--nn-panel) !important;
+  --panel-color: var(--nn-fg) !important;
+  --panel-border-color: color-mix(in srgb, var(--nn-a2) 70%, transparent) !important;
+  --panel-border-radius: var(--nn-radius) !important;
+}
+:root[nn-variant] menuitem[_moz-menuactive],
+:root[nn-variant] menu[_moz-menuactive] {
+  background-color: var(--nn-a1) !important;
+  color: var(--nn-on-a1) !important;
+}
+
+/* =====================================================================
+   EFECTOS VISUALES (capa #nn-fx, sin interacción con el ratón)
+   ===================================================================== */
+html|div#nn-fx { display: none; }
+:root[nn-variant][nn-effects] html|div#nn-fx {
+  display: block;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+/* Neón noir: líneas de monitor y parpadeo */
+:root[nn-variant="neon"][nn-effects] html|div#nn-fx {
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 120%, rgba(255, 0, 60, 0.06), transparent 60%);
+  animation: nn-flicker 7s infinite;
+}
+
+/* Lluvia de neón: lluvia y niebla */
+:root[nn-variant="amber"][nn-effects] html|div#nn-fx {
+  background:
+    repeating-linear-gradient(105deg, transparent 0 22px, rgba(180, 220, 255, 0.035) 22px 23px, transparent 23px 61px),
+    repeating-linear-gradient(100deg, transparent 0 37px, rgba(180, 220, 255, 0.025) 37px 38px, transparent 38px 97px),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 140, 40, 0.07), transparent 65%);
+  background-size: 100% 240px, 100% 300px, 100% 100%;
+  animation: nn-rain 0.9s linear infinite;
+}
+
+/* Fundación: estrellas y halo del Radiante */
+:root[nn-variant="foundation"][nn-effects] html|div#nn-fx {
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(240, 220, 160, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 37% 72%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 28%, rgba(124, 196, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 81% 63%, rgba(255, 255, 255, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 91% 12%, rgba(240, 220, 160, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 24% 91%, rgba(124, 196, 255, 0.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 69% 88%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(ellipse at 50% -10%, rgba(124, 196, 255, 0.1), transparent 55%);
+  background-size: 420px 420px, 380px 380px, 520px 520px, 460px 460px, 610px 610px, 350px 350px, 570px 570px, 100% 100%;
+  animation: nn-twinkle 9s ease-in-out infinite alternate;
+}
+
+/* Alta concentración: viñeta que oscurece los bordes y centra la mirada */
+:root[nn-variant="focus"][nn-effects] html|div#nn-fx {
+  background: radial-gradient(ellipse 75% 70% at 50% 48%, transparent 55%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* Montaña helada: nieve que cae y escarcha en las esquinas */
+:root[nn-variant="glacier"][nn-effects] html|div#nn-fx {
+  background:
+    radial-gradient(2.5px 2.5px at 30px 40px, rgba(110, 155, 195, 0.45), transparent 70%),
+    radial-gradient(2px 2px at 140px 110px, rgba(110, 155, 195, 0.35), transparent 70%),
+    radial-gradient(3px 3px at 90px 190px, rgba(140, 180, 215, 0.35), transparent 70%),
+    radial-gradient(2px 2px at 210px 60px, rgba(110, 155, 195, 0.35), transparent 70%),
+    radial-gradient(ellipse at 0% 0%, rgba(140, 192, 222, 0.22), transparent 30%),
+    radial-gradient(ellipse at 100% 100%, rgba(140, 192, 222, 0.18), transparent 30%);
+  background-size: 240px 240px, 300px 300px, 200px 200px, 260px 260px, 100% 100%, 100% 100%;
+  animation: nn-snow 22s linear infinite;
+}
+
+/* Minimalista: retícula de puntos casi imperceptible */
+:root[nn-variant="minimal"][nn-effects] html|div#nn-fx {
+  background: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+/* Bauhaus: composición geométrica en primarios */
+:root[nn-variant="bauhaus"][nn-effects] html|div#nn-fx {
+  background:
+    radial-gradient(circle at calc(100% + 30px) calc(100% + 30px), rgba(214, 40, 40, 0.13) 0 130px, transparent 131px),
+    linear-gradient(rgba(29, 78, 158, 0.1), rgba(29, 78, 158, 0.1)) left 0 bottom 0 / 90px 90px no-repeat,
+    linear-gradient(rgba(242, 183, 5, 0.3), rgba(242, 183, 5, 0.3)) left 90px bottom 0 / 220px 10px no-repeat,
+    conic-gradient(from 150deg at 50% 0%, rgba(26, 26, 26, 0.08) 0 60deg, transparent 60deg) right 150px bottom 0 / 110px 95px no-repeat;
+}
+
+/* Mindfulness: halo que «respira» (≈4 s inspirar, 6 s espirar) */
+:root[nn-variant="mindful"][nn-effects] html|div#nn-fx {
+  background: radial-gradient(ellipse 55% 45% at 50% 100%, rgba(111, 147, 115, 0.22), transparent 70%),
+              radial-gradient(ellipse 40% 30% at 50% 0%, rgba(142, 131, 184, 0.1), transparent 70%);
+  animation: nn-breathe 10s ease-in-out infinite;
+}
+
+/* Biblioteca: luz de lámpara, viñeta cálida y fibra de papel */
+:root[nn-variant="library"][nn-effects] html|div#nn-fx {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255, 196, 110, 0.2), transparent 50%),
+    radial-gradient(ellipse 80% 75% at 50% 50%, transparent 60%, rgba(90, 60, 30, 0.13) 100%),
+    repeating-linear-gradient(33deg, rgba(90, 60, 30, 0.018) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-58deg, rgba(90, 60, 30, 0.014) 0 1px, transparent 1px 7px);
+  animation: nn-lamp 5s ease-in-out infinite alternate;
+}
+
+/* Océano: rayos de luz y cáusticas en movimiento lento */
+:root[nn-variant="ocean"][nn-effects] html|div#nn-fx {
+  background:
+    radial-gradient(ellipse 120px 40px at 20% 30%, rgba(79, 209, 197, 0.06), transparent 70%),
+    radial-gradient(ellipse 160px 50px at 70% 60%, rgba(99, 179, 237, 0.06), transparent 70%),
+    radial-gradient(ellipse 100px 35px at 40% 80%, rgba(79, 209, 197, 0.05), transparent 70%),
+    repeating-linear-gradient(100deg, rgba(180, 235, 255, 0.025) 0 2px, transparent 2px 90px),
+    linear-gradient(180deg, rgba(99, 179, 237, 0.08), transparent 55%);
+  background-size: 400px 300px, 500px 360px, 340px 280px, 100% 100%, 100% 100%;
+  animation: nn-caustics 24s ease-in-out infinite alternate;
+}
+
+/* ---------- Transición al cambiar de tema ---------- */
+:root[nn-switch][nn-variant="neon"],
+:root[nn-switch][nn-variant="amber"] { animation: nn-glitch 420ms steps(3, end) 1; }
+:root[nn-switch][nn-variant]:not([nn-variant="neon"]):not([nn-variant="amber"]) { animation: nn-materialize 550ms ease-out 1; }
+
+@keyframes nn-glitch {
+  0%   { filter: hue-rotate(0deg) contrast(1); transform: translateX(0); }
+  33%  { filter: hue-rotate(90deg) contrast(1.6); transform: translateX(-2px); }
+  66%  { filter: hue-rotate(-60deg) saturate(2); transform: translateX(2px); }
+  100% { filter: none; transform: none; }
+}
+@keyframes nn-materialize { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes nn-glitch-btn { 0% { transform: translate(0); } 50% { transform: translate(1px, -1px); filter: hue-rotate(40deg); } 100% { transform: translate(0); } }
+@keyframes nn-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: 0.55; } 98% { opacity: 1; } 99% { opacity: 0.7; } }
+@keyframes nn-rain { from { background-position: 0 0, 0 0, 0 0; } to { background-position: -40px 240px, -50px 300px, 0 0; } }
+@keyframes nn-twinkle { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes nn-snow {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 0 480px, 0 600px, 0 600px, 0 520px, 0 0, 0 0; }
+}
+@keyframes nn-breathe {
+  0%   { opacity: 0.35; }
+  40%  { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+@keyframes nn-lamp { from { opacity: 0.9; } to { opacity: 1; } }
+@keyframes nn-caustics {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to   { background-position: 120px 60px, -150px 90px, 80px -70px, 40px 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[nn-variant] *,
+  :root[nn-variant] html|div#nn-fx,
+  :root[nn-switch] {
+    animation: none !important;
+    transition: none !important;
+  }
+}

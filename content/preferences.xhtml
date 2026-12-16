@@ -1,0 +1,538 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later · Copyright (C) 2026 torressalinas
+     Generado por tools/gen-prefs.js: no editar a mano. Textos en español por defecto;
+     content/prefs-pane.js los traduce al idioma de Zotero (español o inglés). -->
+<vbox id="zentero-prefpane">
+  <groupbox>
+    <label><html:h2 data-i18n="pref.themes">Temas</html:h2></label>
+    <hbox align="center">
+      <label value="Idioma:" data-i18n="pref.lang" control="nn-pref-lang"/>
+      <menulist id="nn-pref-lang" preference="extensions.temas.lang" native="true">
+        <menupopup>
+          <menuitem value="auto" label="Automático (idioma de Zotero)" data-i18n="lang.auto"/>
+          <menuitem value="es" label="Español"/>
+          <menuitem value="en" label="English"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Tema:" data-i18n="pref.theme" control="nn-pref-theme"/>
+      <menulist id="nn-pref-theme" preference="extensions.temas.theme" native="true">
+        <menupopup>
+          <menuitem value="neon" label="Neón noir  ·  ☾ oscuro" data-i18n="theme.neon|mode.dark"/>
+          <menuitem value="amber" label="Lluvia de neón  ·  ☾ oscuro" data-i18n="theme.amber|mode.dark"/>
+          <menuitem value="foundation" label="Fundación  ·  ☾ oscuro" data-i18n="theme.foundation|mode.dark"/>
+          <menuitem value="focus" label="Alta concentración  ·  ☾ oscuro" data-i18n="theme.focus|mode.dark"/>
+          <menuitem value="ocean" label="Océano  ·  ☾ oscuro" data-i18n="theme.ocean|mode.dark"/>
+          <menuseparator/>
+          <menuitem value="glacier" label="Montaña helada  ·  ☀ claro" data-i18n="theme.glacier|mode.light"/>
+          <menuitem value="minimal" label="Minimalista  ·  ☀ claro" data-i18n="theme.minimal|mode.light"/>
+          <menuitem value="bauhaus" label="Bauhaus  ·  ☀ claro" data-i18n="theme.bauhaus|mode.light"/>
+          <menuitem value="mindful" label="Mindfulness  ·  ☀ claro" data-i18n="theme.mindful|mode.light"/>
+          <menuitem value="library" label="Biblioteca  ·  ☀ claro" data-i18n="theme.library|mode.light"/>
+          <menuseparator/>
+          <menuitem value="off" label="Desactivado (interfaz estándar)" data-i18n="theme.off"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <checkbox preference="extensions.temas.effects" label="Efectos visuales (lluvia, nieve, estrellas, respiración…)" data-i18n="pref.effectsLong"/>
+    <checkbox preference="extensions.temas.syncAppearance" label="Ajustar la apariencia de Zotero (clara/oscura) al modo óptimo de cada tema" data-i18n="pref.syncLong"/>
+    <description data-i18n="pref.syncNote" style="opacity: 0.7">Se guarda la apariencia original y se restaura al elegir «Desactivado», al desmarcar esta casilla o al desinstalar.</description>
+  </groupbox>
+  <groupbox>
+    <label><html:h2 data-i18n="pref.sound">Sonido ambiente</html:h2></label>
+    <hbox align="center">
+      <label value="Sonido preferido:" data-i18n="pref.soundChoice" control="nn-pref-sound"/>
+      <menulist id="nn-pref-sound" preference="extensions.temas.soundChoice" native="true">
+        <menupopup>
+          <menuitem value="theme" label="Sonido del tema" data-i18n="sound.themePlain"/>
+          <menuseparator/>
+          <menuitem value="white" label="Ruido blanco" data-i18n="sound.white"/>
+          <menuitem value="pink" label="Ruido rosa" data-i18n="sound.pink"/>
+          <menuitem value="brown" label="Ruido marrón (grave)" data-i18n="sound.brown"/>
+          <menuitem value="binaural" label="Pulsos binaurales 10 Hz (auriculares)" data-i18n="sound.binaural"/>
+          <menuseparator/>
+          <menuitem value="sea" label="Mar" data-i18n="sound.sea"/>
+          <menuitem value="rain" label="Lluvia" data-i18n="sound.rain"/>
+          <menuitem value="wind" label="Viento de montaña" data-i18n="sound.wind"/>
+          <menuitem value="bamboo" label="Bambú (carillón y viento)" data-i18n="sound.bamboo"/>
+          <menuitem value="garden" label="Jardín zen" data-i18n="sound.garden"/>
+          <menuitem value="city" label="Barrio tranquilo" data-i18n="sound.city"/>
+          <menuseparator/>
+          <menuitem value="ambient" label="Ambient ligero" data-i18n="sound.ambient"/>
+          <menuitem value="bowls" label="Cuencos (mindfulness)" data-i18n="sound.bowls"/>
+          <menuitem value="drum" label="Meditación con tambor" data-i18n="sound.drum"/>
+          <menuitem value="loops" label="Bucles generativos (ambient de los 70)" data-i18n="sound.loops"/>
+          <menuseparator/>
+          <menuitem value="berlin" label="Secuencias de Berlín (electrónica de los 70)" data-i18n="sound.berlin"/>
+          <menuitem value="synth" label="Sintetizador cinematográfico (años 80)" data-i18n="sound.synth"/>
+          <menuitem value="cosmic" label="Cósmico setentero (rock espacial)" data-i18n="sound.cosmic"/>
+          <menuitem value="house" label="Ambient house" data-i18n="sound.house"/>
+          <menuitem value="dub" label="Ambient dub (años 90)" data-i18n="sound.dub"/>
+          <menuitem value="dark" label="Ambient oscuro" data-i18n="sound.dark"/>
+          <menuseparator/>
+          <menuitem value="gymno" label="Piano lento (estilo impresionista francés)" data-i18n="sound.gymno"/>
+          <menuitem value="smooth" label="Jazz suave" data-i18n="sound.smooth"/>
+          <menuitem value="noir" label="Jazz noir" data-i18n="sound.noir"/>
+          <menuitem value="future" label="Jazz del futuro" data-i18n="sound.future"/>
+          <menuitem value="fusion" label="Fusión eléctrica (jazz-rock de 1970)" data-i18n="sound.fusion"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Volumen:" data-i18n="pref.volume" control="nn-pref-volume"/>
+      <menulist id="nn-pref-volume" preference="extensions.temas.volume" native="true">
+        <menupopup>
+          <menuitem value="low" label="Bajo" data-i18n="vol.low"/>
+          <menuitem value="medium" label="Medio" data-i18n="vol.medium"/>
+          <menuitem value="high" label="Alto" data-i18n="vol.high"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Nivel del sonido principal:" data-i18n="pref.mainLevel" control="nn-pref-main"/>
+      <menulist id="nn-pref-main" preference="extensions.temas.mix.main" native="true">
+        <menupopup>
+          <menuitem value="5" label="5 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:5}"/>
+          <menuitem value="10" label="10 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:10}"/>
+          <menuitem value="15" label="15 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:15}"/>
+          <menuitem value="20" label="20 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:20}"/>
+          <menuitem value="25" label="25 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:25}"/>
+          <menuitem value="30" label="30 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:30}"/>
+          <menuitem value="35" label="35 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:35}"/>
+          <menuitem value="40" label="40 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:40}"/>
+          <menuitem value="45" label="45 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:45}"/>
+          <menuitem value="50" label="50 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:50}"/>
+          <menuitem value="55" label="55 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:55}"/>
+          <menuitem value="60" label="60 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:60}"/>
+          <menuitem value="65" label="65 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:65}"/>
+          <menuitem value="70" label="70 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:70}"/>
+          <menuitem value="75" label="75 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:75}"/>
+          <menuitem value="80" label="80 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:80}"/>
+          <menuitem value="85" label="85 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:85}"/>
+          <menuitem value="90" label="90 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:90}"/>
+          <menuitem value="95" label="95 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:95}"/>
+          <menuitem value="100" label="100 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:100}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <description data-i18n="pref.layers">Capas de fondo (se mezclan con el sonido principal)</description>
+    <hbox align="center">
+      <label value="Capa 1:" data-i18n="pref.layerN" data-i18n-args="{&quot;n&quot;:1}" control="nn-pref-l1"/>
+      <menulist id="nn-pref-l1" preference="extensions.temas.mix.l1.kind" native="true">
+        <menupopup>
+          <menuitem value="off" label="Sin capa" data-i18n="layer.none"/>
+          <menuseparator/>
+          <menuitem value="white" label="Ruido blanco" data-i18n="sound.white"/>
+          <menuitem value="pink" label="Ruido rosa" data-i18n="sound.pink"/>
+          <menuitem value="brown" label="Ruido marrón (grave)" data-i18n="sound.brown"/>
+          <menuitem value="binaural" label="Pulsos binaurales 10 Hz (auriculares)" data-i18n="sound.binaural"/>
+          <menuseparator/>
+          <menuitem value="sea" label="Mar" data-i18n="sound.sea"/>
+          <menuitem value="rain" label="Lluvia" data-i18n="sound.rain"/>
+          <menuitem value="wind" label="Viento de montaña" data-i18n="sound.wind"/>
+          <menuitem value="bamboo" label="Bambú (carillón y viento)" data-i18n="sound.bamboo"/>
+          <menuitem value="garden" label="Jardín zen" data-i18n="sound.garden"/>
+          <menuitem value="city" label="Barrio tranquilo" data-i18n="sound.city"/>
+          <menuseparator/>
+          <menuitem value="ambient" label="Ambient ligero" data-i18n="sound.ambient"/>
+          <menuitem value="bowls" label="Cuencos (mindfulness)" data-i18n="sound.bowls"/>
+          <menuitem value="drum" label="Meditación con tambor" data-i18n="sound.drum"/>
+          <menuitem value="loops" label="Bucles generativos (ambient de los 70)" data-i18n="sound.loops"/>
+          <menuseparator/>
+          <menuitem value="berlin" label="Secuencias de Berlín (electrónica de los 70)" data-i18n="sound.berlin"/>
+          <menuitem value="synth" label="Sintetizador cinematográfico (años 80)" data-i18n="sound.synth"/>
+          <menuitem value="cosmic" label="Cósmico setentero (rock espacial)" data-i18n="sound.cosmic"/>
+          <menuitem value="house" label="Ambient house" data-i18n="sound.house"/>
+          <menuitem value="dub" label="Ambient dub (años 90)" data-i18n="sound.dub"/>
+          <menuitem value="dark" label="Ambient oscuro" data-i18n="sound.dark"/>
+          <menuseparator/>
+          <menuitem value="gymno" label="Piano lento (estilo impresionista francés)" data-i18n="sound.gymno"/>
+          <menuitem value="smooth" label="Jazz suave" data-i18n="sound.smooth"/>
+          <menuitem value="noir" label="Jazz noir" data-i18n="sound.noir"/>
+          <menuitem value="future" label="Jazz del futuro" data-i18n="sound.future"/>
+          <menuitem value="fusion" label="Fusión eléctrica (jazz-rock de 1970)" data-i18n="sound.fusion"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Volumen:" data-i18n="pref.layerVolN" control="nn-pref-l1v"/>
+      <menulist id="nn-pref-l1v" preference="extensions.temas.mix.l1.vol" native="true">
+        <menupopup>
+          <menuitem value="5" label="5 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:5}"/>
+          <menuitem value="10" label="10 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:10}"/>
+          <menuitem value="15" label="15 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:15}"/>
+          <menuitem value="20" label="20 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:20}"/>
+          <menuitem value="25" label="25 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:25}"/>
+          <menuitem value="30" label="30 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:30}"/>
+          <menuitem value="35" label="35 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:35}"/>
+          <menuitem value="40" label="40 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:40}"/>
+          <menuitem value="45" label="45 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:45}"/>
+          <menuitem value="50" label="50 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:50}"/>
+          <menuitem value="55" label="55 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:55}"/>
+          <menuitem value="60" label="60 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:60}"/>
+          <menuitem value="65" label="65 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:65}"/>
+          <menuitem value="70" label="70 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:70}"/>
+          <menuitem value="75" label="75 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:75}"/>
+          <menuitem value="80" label="80 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:80}"/>
+          <menuitem value="85" label="85 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:85}"/>
+          <menuitem value="90" label="90 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:90}"/>
+          <menuitem value="95" label="95 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:95}"/>
+          <menuitem value="100" label="100 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:100}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Capa 2:" data-i18n="pref.layerN" data-i18n-args="{&quot;n&quot;:2}" control="nn-pref-l2"/>
+      <menulist id="nn-pref-l2" preference="extensions.temas.mix.l2.kind" native="true">
+        <menupopup>
+          <menuitem value="off" label="Sin capa" data-i18n="layer.none"/>
+          <menuseparator/>
+          <menuitem value="white" label="Ruido blanco" data-i18n="sound.white"/>
+          <menuitem value="pink" label="Ruido rosa" data-i18n="sound.pink"/>
+          <menuitem value="brown" label="Ruido marrón (grave)" data-i18n="sound.brown"/>
+          <menuitem value="binaural" label="Pulsos binaurales 10 Hz (auriculares)" data-i18n="sound.binaural"/>
+          <menuseparator/>
+          <menuitem value="sea" label="Mar" data-i18n="sound.sea"/>
+          <menuitem value="rain" label="Lluvia" data-i18n="sound.rain"/>
+          <menuitem value="wind" label="Viento de montaña" data-i18n="sound.wind"/>
+          <menuitem value="bamboo" label="Bambú (carillón y viento)" data-i18n="sound.bamboo"/>
+          <menuitem value="garden" label="Jardín zen" data-i18n="sound.garden"/>
+          <menuitem value="city" label="Barrio tranquilo" data-i18n="sound.city"/>
+          <menuseparator/>
+          <menuitem value="ambient" label="Ambient ligero" data-i18n="sound.ambient"/>
+          <menuitem value="bowls" label="Cuencos (mindfulness)" data-i18n="sound.bowls"/>
+          <menuitem value="drum" label="Meditación con tambor" data-i18n="sound.drum"/>
+          <menuitem value="loops" label="Bucles generativos (ambient de los 70)" data-i18n="sound.loops"/>
+          <menuseparator/>
+          <menuitem value="berlin" label="Secuencias de Berlín (electrónica de los 70)" data-i18n="sound.berlin"/>
+          <menuitem value="synth" label="Sintetizador cinematográfico (años 80)" data-i18n="sound.synth"/>
+          <menuitem value="cosmic" label="Cósmico setentero (rock espacial)" data-i18n="sound.cosmic"/>
+          <menuitem value="house" label="Ambient house" data-i18n="sound.house"/>
+          <menuitem value="dub" label="Ambient dub (años 90)" data-i18n="sound.dub"/>
+          <menuitem value="dark" label="Ambient oscuro" data-i18n="sound.dark"/>
+          <menuseparator/>
+          <menuitem value="gymno" label="Piano lento (estilo impresionista francés)" data-i18n="sound.gymno"/>
+          <menuitem value="smooth" label="Jazz suave" data-i18n="sound.smooth"/>
+          <menuitem value="noir" label="Jazz noir" data-i18n="sound.noir"/>
+          <menuitem value="future" label="Jazz del futuro" data-i18n="sound.future"/>
+          <menuitem value="fusion" label="Fusión eléctrica (jazz-rock de 1970)" data-i18n="sound.fusion"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Volumen:" data-i18n="pref.layerVolN" control="nn-pref-l2v"/>
+      <menulist id="nn-pref-l2v" preference="extensions.temas.mix.l2.vol" native="true">
+        <menupopup>
+          <menuitem value="5" label="5 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:5}"/>
+          <menuitem value="10" label="10 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:10}"/>
+          <menuitem value="15" label="15 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:15}"/>
+          <menuitem value="20" label="20 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:20}"/>
+          <menuitem value="25" label="25 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:25}"/>
+          <menuitem value="30" label="30 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:30}"/>
+          <menuitem value="35" label="35 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:35}"/>
+          <menuitem value="40" label="40 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:40}"/>
+          <menuitem value="45" label="45 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:45}"/>
+          <menuitem value="50" label="50 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:50}"/>
+          <menuitem value="55" label="55 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:55}"/>
+          <menuitem value="60" label="60 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:60}"/>
+          <menuitem value="65" label="65 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:65}"/>
+          <menuitem value="70" label="70 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:70}"/>
+          <menuitem value="75" label="75 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:75}"/>
+          <menuitem value="80" label="80 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:80}"/>
+          <menuitem value="85" label="85 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:85}"/>
+          <menuitem value="90" label="90 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:90}"/>
+          <menuitem value="95" label="95 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:95}"/>
+          <menuitem value="100" label="100 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:100}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Capa 3:" data-i18n="pref.layerN" data-i18n-args="{&quot;n&quot;:3}" control="nn-pref-l3"/>
+      <menulist id="nn-pref-l3" preference="extensions.temas.mix.l3.kind" native="true">
+        <menupopup>
+          <menuitem value="off" label="Sin capa" data-i18n="layer.none"/>
+          <menuseparator/>
+          <menuitem value="white" label="Ruido blanco" data-i18n="sound.white"/>
+          <menuitem value="pink" label="Ruido rosa" data-i18n="sound.pink"/>
+          <menuitem value="brown" label="Ruido marrón (grave)" data-i18n="sound.brown"/>
+          <menuitem value="binaural" label="Pulsos binaurales 10 Hz (auriculares)" data-i18n="sound.binaural"/>
+          <menuseparator/>
+          <menuitem value="sea" label="Mar" data-i18n="sound.sea"/>
+          <menuitem value="rain" label="Lluvia" data-i18n="sound.rain"/>
+          <menuitem value="wind" label="Viento de montaña" data-i18n="sound.wind"/>
+          <menuitem value="bamboo" label="Bambú (carillón y viento)" data-i18n="sound.bamboo"/>
+          <menuitem value="garden" label="Jardín zen" data-i18n="sound.garden"/>
+          <menuitem value="city" label="Barrio tranquilo" data-i18n="sound.city"/>
+          <menuseparator/>
+          <menuitem value="ambient" label="Ambient ligero" data-i18n="sound.ambient"/>
+          <menuitem value="bowls" label="Cuencos (mindfulness)" data-i18n="sound.bowls"/>
+          <menuitem value="drum" label="Meditación con tambor" data-i18n="sound.drum"/>
+          <menuitem value="loops" label="Bucles generativos (ambient de los 70)" data-i18n="sound.loops"/>
+          <menuseparator/>
+          <menuitem value="berlin" label="Secuencias de Berlín (electrónica de los 70)" data-i18n="sound.berlin"/>
+          <menuitem value="synth" label="Sintetizador cinematográfico (años 80)" data-i18n="sound.synth"/>
+          <menuitem value="cosmic" label="Cósmico setentero (rock espacial)" data-i18n="sound.cosmic"/>
+          <menuitem value="house" label="Ambient house" data-i18n="sound.house"/>
+          <menuitem value="dub" label="Ambient dub (años 90)" data-i18n="sound.dub"/>
+          <menuitem value="dark" label="Ambient oscuro" data-i18n="sound.dark"/>
+          <menuseparator/>
+          <menuitem value="gymno" label="Piano lento (estilo impresionista francés)" data-i18n="sound.gymno"/>
+          <menuitem value="smooth" label="Jazz suave" data-i18n="sound.smooth"/>
+          <menuitem value="noir" label="Jazz noir" data-i18n="sound.noir"/>
+          <menuitem value="future" label="Jazz del futuro" data-i18n="sound.future"/>
+          <menuitem value="fusion" label="Fusión eléctrica (jazz-rock de 1970)" data-i18n="sound.fusion"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Volumen:" data-i18n="pref.layerVolN" control="nn-pref-l3v"/>
+      <menulist id="nn-pref-l3v" preference="extensions.temas.mix.l3.vol" native="true">
+        <menupopup>
+          <menuitem value="5" label="5 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:5}"/>
+          <menuitem value="10" label="10 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:10}"/>
+          <menuitem value="15" label="15 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:15}"/>
+          <menuitem value="20" label="20 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:20}"/>
+          <menuitem value="25" label="25 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:25}"/>
+          <menuitem value="30" label="30 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:30}"/>
+          <menuitem value="35" label="35 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:35}"/>
+          <menuitem value="40" label="40 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:40}"/>
+          <menuitem value="45" label="45 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:45}"/>
+          <menuitem value="50" label="50 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:50}"/>
+          <menuitem value="55" label="55 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:55}"/>
+          <menuitem value="60" label="60 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:60}"/>
+          <menuitem value="65" label="65 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:65}"/>
+          <menuitem value="70" label="70 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:70}"/>
+          <menuitem value="75" label="75 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:75}"/>
+          <menuitem value="80" label="80 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:80}"/>
+          <menuitem value="85" label="85 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:85}"/>
+          <menuitem value="90" label="90 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:90}"/>
+          <menuitem value="95" label="95 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:95}"/>
+          <menuitem value="100" label="100 %" data-i18n="layer.pct" data-i18n-args="{&quot;v&quot;:100}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <description data-i18n="pref.mixNote" style="opacity: 0.7">También puede mezclar en vivo desde Herramientas → Zentero! → Sonido ambiente → Mezclador…</description>
+    <checkbox preference="extensions.temas.soundOnStartup" label="Reanudar el sonido al abrir Zotero si estaba sonando al cerrarlo" data-i18n="pref.resume"/>
+    <description data-i18n="pref.musicNote" style="opacity: 0.7">La música es generativa y original: se compone en tiempo real (sin grabaciones ni conexión) a partir de rasgos de cada estilo. Los pulsos binaurales requieren auriculares; su efecto sobre la atención tiene un respaldo científico limitado.</description>
+  </groupbox>
+  <groupbox>
+    <label><html:h2 data-i18n="pref.pomo">Pomodoro y concentración</html:h2></label>
+    <hbox align="center">
+      <label value="Sesión de concentración:" data-i18n="pref.work" control="nn-pref-work"/>
+      <menulist id="nn-pref-work" preference="extensions.temas.pomo.work" native="true">
+        <menupopup>
+          <menuitem value="15" label="15 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:15}"/>
+          <menuitem value="20" label="20 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:20}"/>
+          <menuitem value="25" label="25 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:25}"/>
+          <menuitem value="30" label="30 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:30}"/>
+          <menuitem value="45" label="45 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:45}"/>
+          <menuitem value="50" label="50 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:50}"/>
+          <menuitem value="60" label="60 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:60}"/>
+          <menuitem value="90" label="90 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:90}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Pausa corta:" data-i18n="pref.short" control="nn-pref-short"/>
+      <menulist id="nn-pref-short" preference="extensions.temas.pomo.short" native="true">
+        <menupopup>
+          <menuitem value="3" label="3 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:3}"/>
+          <menuitem value="5" label="5 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:5}"/>
+          <menuitem value="10" label="10 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:10}"/>
+          <menuitem value="15" label="15 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:15}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Pausa larga:" data-i18n="pref.long" control="nn-pref-long"/>
+      <menulist id="nn-pref-long" preference="extensions.temas.pomo.long" native="true">
+        <menupopup>
+          <menuitem value="10" label="10 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:10}"/>
+          <menuitem value="15" label="15 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:15}"/>
+          <menuitem value="20" label="20 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:20}"/>
+          <menuitem value="30" label="30 min" data-i18n="stats.min" data-i18n-args="{&quot;n&quot;:30}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Pausa larga cada:" data-i18n="pref.every" control="nn-pref-every"/>
+      <menulist id="nn-pref-every" preference="extensions.temas.pomo.every" native="true">
+        <menupopup>
+          <menuitem value="2" label="2 sesiones" data-i18n="pref.everyItem" data-i18n-args="{&quot;n&quot;:2}"/>
+          <menuitem value="3" label="3 sesiones" data-i18n="pref.everyItem" data-i18n-args="{&quot;n&quot;:3}"/>
+          <menuitem value="4" label="4 sesiones" data-i18n="pref.everyItem" data-i18n-args="{&quot;n&quot;:4}"/>
+          <menuitem value="5" label="5 sesiones" data-i18n="pref.everyItem" data-i18n-args="{&quot;n&quot;:5}"/>
+          <menuitem value="6" label="6 sesiones" data-i18n="pref.everyItem" data-i18n-args="{&quot;n&quot;:6}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Objetivo diario:" data-i18n="pref.goal" control="nn-pref-goal"/>
+      <menulist id="nn-pref-goal" preference="extensions.temas.pomo.goal" native="true">
+        <menupopup>
+          <menuitem value="2" label="2 pomodoros" data-i18n="pomo.goalItem" data-i18n-args="{&quot;n&quot;:2}"/>
+          <menuitem value="4" label="4 pomodoros" data-i18n="pomo.goalItem" data-i18n-args="{&quot;n&quot;:4}"/>
+          <menuitem value="6" label="6 pomodoros" data-i18n="pomo.goalItem" data-i18n-args="{&quot;n&quot;:6}"/>
+          <menuitem value="8" label="8 pomodoros" data-i18n="pomo.goalItem" data-i18n-args="{&quot;n&quot;:8}"/>
+          <menuitem value="10" label="10 pomodoros" data-i18n="pomo.goalItem" data-i18n-args="{&quot;n&quot;:10}"/>
+          <menuitem value="12" label="12 pomodoros" data-i18n="pomo.goalItem" data-i18n-args="{&quot;n&quot;:12}"/>
+          <menuitem value="16" label="16 pomodoros" data-i18n="pomo.goalItem" data-i18n-args="{&quot;n&quot;:16}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Sonido en las pausas:" data-i18n="pref.breakSound" control="nn-pref-break"/>
+      <menulist id="nn-pref-break" preference="extensions.temas.pomo.breakSound" native="true">
+        <menupopup>
+          <menuitem value="duck" label="Bajar el volumen" data-i18n="break.duck"/>
+          <menuitem value="keep" label="Mantener" data-i18n="break.keep"/>
+          <menuitem value="silence" label="Silencio" data-i18n="break.silence"/>
+          <menuseparator/>
+          <menuitem value="sea" label="Cambiar a: Mar" data-i18n="break.switch" data-i18n-sound="sea"/>
+          <menuitem value="rain" label="Cambiar a: Lluvia" data-i18n="break.switch" data-i18n-sound="rain"/>
+          <menuitem value="wind" label="Cambiar a: Viento de montaña" data-i18n="break.switch" data-i18n-sound="wind"/>
+          <menuitem value="garden" label="Cambiar a: Jardín zen" data-i18n="break.switch" data-i18n-sound="garden"/>
+          <menuitem value="bowls" label="Cambiar a: Cuencos (mindfulness)" data-i18n="break.switch" data-i18n-sound="bowls"/>
+          <menuitem value="ambient" label="Cambiar a: Ambient ligero" data-i18n="break.switch" data-i18n-sound="ambient"/>
+          <menuitem value="gymno" label="Cambiar a: Piano lento (estilo impresionista francés)" data-i18n="break.switch" data-i18n-sound="gymno"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Indicador flotante:" data-i18n="pref.hud" control="nn-pref-hud"/>
+      <menulist id="nn-pref-hud" preference="extensions.temas.hud.mode" native="true">
+        <menupopup>
+          <menuitem value="full" label="Completo" data-i18n="hud.full"/>
+          <menuitem value="mini" label="Mini" data-i18n="hud.mini"/>
+          <menuitem value="auto" label="Solo durante un Pomodoro" data-i18n="hud.auto"/>
+          <menuitem value="hidden" label="Oculto (avisa con sonido y notificación)" data-i18n="hud.hidden"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <checkbox preference="extensions.temas.notify.system" label="Notificación del sistema si Zotero no está a la vista" data-i18n="notify.system"/>
+    <checkbox preference="extensions.temas.pomo.autoBreak" label="Empezar las pausas automáticamente" data-i18n="pomo.autoBreak"/>
+    <checkbox preference="extensions.temas.pomo.autoWork" label="Empezar las sesiones automáticamente tras la pausa" data-i18n="pomo.autoWork"/>
+    <checkbox preference="extensions.temas.pomo.intention" label="Preguntar el objetivo al empezar" data-i18n="pomo.askGoal"/>
+    <checkbox preference="extensions.temas.pomo.zen" label="Modo lectura durante la concentración" data-i18n="pomo.zen"/>
+    <checkbox preference="extensions.temas.pomo.chime" label="Campana al cambiar de fase" data-i18n="pomo.chime"/>
+    <checkbox preference="extensions.temas.track.docs" label="Medir el tiempo dedicado a cada documento durante las sesiones (solo en este equipo)" data-i18n="pref.track"/>
+  </groupbox>
+  <groupbox>
+    <label><html:h2 data-i18n="pref.deep">Enfoque profundo (Superfocus y modo nuclear)</html:h2></label>
+    <description data-i18n="deep.superIntro">Pantalla completa, modo lectura e indicador mini. Si sales de Zotero durante la concentración, Zentero! te avisa y cuenta las salidas. Puedes pausar o detener cuando quieras.</description>
+    <description data-i18n="deep.nuclearIntro">Un bloque de concentración que no se puede pausar ni detener. Si sales de Zotero, sonará un aviso y te llegará una notificación para volver. Al cerrar Zotero se te pedirá confirmación, y si lo reinicias el bloque continúa. Ninguna aplicación puede impedir que cambies de ventana: Zentero! te avisa, te llama de vuelta y lo registra.</description>
+    <checkbox preference="extensions.temas.deep.fullscreen" label="Pantalla completa en estos modos" data-i18n="deep.fullscreen"/>
+    <checkbox preference="extensions.temas.deep.guard" label="Preguntar antes de abrir enlaces o archivos fuera de Zotero" data-i18n="deep.guard"/>
+  </groupbox>
+  <groupbox>
+    <label><html:h2 data-i18n="pref.breath">Respiración y frases</html:h2></label>
+    <hbox align="center">
+      <label value="Respiraciones por ejercicio:" data-i18n="pref.bcount" control="nn-pref-bcount"/>
+      <menulist id="nn-pref-bcount" preference="extensions.temas.breath.count" native="true">
+        <menupopup>
+          <menuitem value="3" label="3"/>
+          <menuitem value="5" label="5"/>
+          <menuitem value="10" label="10"/>
+          <menuitem value="15" label="15"/>
+          <menuitem value="20" label="20"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Patrón:" data-i18n="pref.bpattern" control="nn-pref-bpat"/>
+      <menulist id="nn-pref-bpat" preference="extensions.temas.breath.pattern" native="true">
+        <menupopup>
+          <menuitem value="coherent" label="Coherente 5-5" data-i18n="pat.coherent"/>
+          <menuitem value="calm" label="Calma 4-6" data-i18n="pat.calm"/>
+          <menuitem value="box" label="Caja 4-4-4-4" data-i18n="pat.box"/>
+          <menuitem value="478" label="Relajante 4-7-8" data-i18n="pat.478"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <checkbox preference="extensions.temas.quotes.on" label="Mostrar frases periódicamente" data-i18n="quotes.periodic"/>
+    <hbox align="center">
+      <label value="Frecuencia:" data-i18n="pref.qevery" control="nn-pref-qevery"/>
+      <menulist id="nn-pref-qevery" preference="extensions.temas.quotes.every" native="true">
+        <menupopup>
+          <menuitem value="5" label="cada 5 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:5}"/>
+          <menuitem value="10" label="cada 10 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:10}"/>
+          <menuitem value="15" label="cada 15 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:15}"/>
+          <menuitem value="20" label="cada 20 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:20}"/>
+          <menuitem value="30" label="cada 30 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:30}"/>
+          <menuitem value="45" label="cada 45 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:45}"/>
+          <menuitem value="60" label="cada 60 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:60}"/>
+          <menuitem value="90" label="cada 90 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:90}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <checkbox preference="extensions.temas.quotes.inBreaks" label="Una frase al empezar cada pausa" data-i18n="quotes.inBreaks"/>
+  </groupbox>
+  <groupbox>
+    <label><html:h2 data-i18n="pref.eyes">Descanso visual y luz</html:h2></label>
+    <checkbox preference="extensions.temas.eyes.on" label="Recordatorio 20-20-20 (mirar a 6 m durante 20 s)" data-i18n="pref.eyesOn"/>
+    <hbox align="center">
+      <label value="Frecuencia:" data-i18n="pref.eyesEvery" control="nn-pref-eyes"/>
+      <menulist id="nn-pref-eyes" preference="extensions.temas.eyes.every" native="true">
+        <menupopup>
+          <menuitem value="20" label="cada 20 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:20}"/>
+          <menuitem value="30" label="cada 30 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:30}"/>
+          <menuitem value="45" label="cada 45 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:45}"/>
+          <menuitem value="60" label="cada 60 minutos" data-i18n="quotes.everyLower" data-i18n-args="{&quot;n&quot;:60}"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Filtro nocturno:" data-i18n="pref.night" control="nn-pref-night"/>
+      <menulist id="nn-pref-night" preference="extensions.temas.night.mode" native="true">
+        <menupopup>
+          <menuitem value="off" label="Desactivado" data-i18n="night.off"/>
+          <menuitem value="auto" label="Automático (horario)" data-i18n="night.autoShort"/>
+          <menuitem value="always" label="Siempre" data-i18n="night.always"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Desde las:" data-i18n="pref.from" control="nn-pref-nfrom"/>
+      <menulist id="nn-pref-nfrom" preference="extensions.temas.night.from" native="true">
+        <menupopup>
+          <menuitem value="17" label="17:00"/>
+          <menuitem value="18" label="18:00"/>
+          <menuitem value="19" label="19:00"/>
+          <menuitem value="20" label="20:00"/>
+          <menuitem value="21" label="21:00"/>
+          <menuitem value="22" label="22:00"/>
+          <menuitem value="23" label="23:00"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Hasta las:" data-i18n="pref.to" control="nn-pref-nto"/>
+      <menulist id="nn-pref-nto" preference="extensions.temas.night.to" native="true">
+        <menupopup>
+          <menuitem value="4" label="4:00"/>
+          <menuitem value="5" label="5:00"/>
+          <menuitem value="6" label="6:00"/>
+          <menuitem value="7" label="7:00"/>
+          <menuitem value="8" label="8:00"/>
+          <menuitem value="9" label="9:00"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+    <hbox align="center">
+      <label value="Intensidad:" data-i18n="pref.level" control="nn-pref-nlevel"/>
+      <menulist id="nn-pref-nlevel" preference="extensions.temas.night.level" native="true">
+        <menupopup>
+          <menuitem value="low" label="Suave" data-i18n="levelCap.low"/>
+          <menuitem value="medium" label="Media" data-i18n="levelCap.medium"/>
+          <menuitem value="high" label="Intensa" data-i18n="levelCap.high"/>
+        </menupopup>
+      </menulist>
+    </hbox>
+  </groupbox>
+  <groupbox>
+    <label><html:h2 data-i18n="pref.keys">Atajos de teclado</html:h2></label>
+    <description data-i18n="pref.keysText">Ctrl/Cmd+Alt+P: iniciar o pausar el Pomodoro · Ctrl/Cmd+Alt+L: modo lectura · Ctrl/Cmd+Alt+R: respirar · Ctrl/Cmd+Alt+F: frase · Ctrl/Cmd+Alt+M: sonido · Ctrl/Cmd+Alt+N: siguiente tema.</description>
+    <description data-i18n="pref.privacy" style="opacity: 0.7">Las estadísticas y el tiempo por documento se guardan solo en este equipo.</description>
+    <description data-i18n="pref.author" style="opacity: 0.7; font-style: italic">Zentero! por torressalinas</description>
+  </groupbox>
+</vbox>
