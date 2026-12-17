@@ -3,7 +3,11 @@ message: "If you use Zentero! in your work, please cite it using these metadata.
 title: "Zentero!: visual themes, generative sound and focus tools for Zotero"
 type: software
 authors:
-  - alias: torressalinas
+  - family-names: Torres-Salinas
+    given-names: Daniel
+    alias: torressalinas
+    affiliation: Universidad de Granada
+    orcid: "https://orcid.org/0000-0001-8790-3314"
 version: 6.1.0
 date-released: "2026-12-17"
 license: AGPL-3.0-or-later
