@@ -4,6 +4,8 @@
 Version 6.1.0 · tested on Zotero 10.0.11 · interface in English and Spanish ·
 [Leer en español](README.es.md)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25321065.svg)](https://doi.org/10.5281/zenodo.25321065)
+
 ![The ten Zentero! themes in Zotero 10](docs/themes.png)
 
 Zentero! turns Zotero into a calm workspace for academic reading and writing. It adds:
@@ -259,8 +261,16 @@ This creates `dist/zentero-<version>.xpi`. Other tools:
   included.
 
 ## How to cite
-If Zentero! is useful in your work, you can cite it with the data in
-[`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button produces APA and BibTeX
-formats.
+Zentero! is archived on Zenodo, which gives every version a DOI. The general DOI,
+[10.5281/zenodo.25321065](https://doi.org/10.5281/zenodo.25321065), stands for all versions and
+always resolves to the latest one. Cite it in this form (APA 7):
+
+> Torres-Salinas, D. (2026). *Zentero!: visual themes, generative sound and focus tools for
+> Zotero* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25321065
+
+To cite a specific version, use its own DOI. The DOI of version 6.1.0 is
+[10.5281/zenodo.25321066](https://doi.org/10.5281/zenodo.25321066); the DOIs of later versions
+are listed on the Zenodo page. GitHub's *Cite this repository* button produces APA and BibTeX
+formats from [`CITATION.cff`](CITATION.cff).
 
 Zentero! · by torressalinas

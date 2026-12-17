@@ -11,6 +11,7 @@ authors:
 version: 6.1.0
 date-released: "2026-12-17"
 license: AGPL-3.0-or-later
+doi: "10.5281/zenodo.25321065"
 repository-code: "https://github.com/torressalinas/zentero"
 url: "https://github.com/torressalinas/zentero"
 abstract: >-
